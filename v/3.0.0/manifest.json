@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "ตรวจนับจำนวนเลขธนาคาร",
+  "version": "3.0.0",
+  "description": "ตรวจนับจำนวนหลักเลขบัญชีธนาคารอัตโนมัติ และอัปเดตตัวเอง",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4JnynNwiS0D/vyhEwUoU4eC4mNrfOzGfiCPlxUb5rh4kbVeHzmJTJEYfDN8L5mebp9QGIXAFsMWlZh6USoo7RTxuxM+HIqAEQ1PY6puRJhk8e/tFTUOtltdiQpo1ZKtTi3S+OphogYF3qNSqEckWMAJxTlQzqnbZoKGuaVXnHWOyKTIn6X67qoAybu4dEgFDBvyTwPAoQo1VDNTq67J1+QXg2TNt1F6g4HaBSgYC7vH3vMJaY0DE/rZFCKyPftW8C2xVkBjGvzJOzTnRpWizt4HeamXDyMVIJmf/GYYXeYOWXPsQ38jTHfja7nqXcAB9HTNpScBC/be+SNI/klFY4wIDAQAB",
+  "minimum_chrome_version": "120",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "nativeMessaging"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*/*"
+      ],
+      "exclude_matches": [
+        "*://*.jed89.com/*"
+      ],
+      "js": [
+        "checker.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "ตรวจนับจำนวนเลขธนาคาร"
+  }
+}
